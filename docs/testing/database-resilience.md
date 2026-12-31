@@ -33,3 +33,28 @@ The database integration command includes the PostgreSQL and MariaDB resilience 
 - Use disposable local databases only. Never point this suite at a production database.
 
 See [Database integration tests](database-integration.md) for environment setup and service lifecycle commands.
+
+## Manual PostgreSQL service-outage probe
+
+WARNING: This is a destructive local resilience test. It deliberately
+stops and restarts the Windows PostgreSQL service `postgresql-x64-19`.
+Other databases hosted by the same service may become unavailable.
+
+Safety requirements:
+
+- Never execute this probe against production or shared database services.
+- The target is restricted to the local `axrnet_test` database on loopback port 5432.
+- The service must be running before the test.
+- The preflight checks administrator privileges, the service, the listener and existing client connections.
+- Explicit CLI and environment opt-in are both mandatory.
+- The probe refuses execution in CI.
+- A finally block attempts to restore the service, but cannot guarantee recovery after power loss, forced process termination or OS failure.
+- Verify the PostgreSQL service is running after every test.
+
+Run only from an elevated local PowerShell session when the database service is exclusively available for this test:
+
+```powershell
+$env:AXRNET_ALLOW_POSTGRES_SERVICE_SHUTDOWN = '1'
+node tests/integration/postgres-service-outage-probe.mjs --confirm-service-shutdown
+Remove-Item Env:AXRNET_ALLOW_POSTGRES_SERVICE_SHUTDOWN
+```

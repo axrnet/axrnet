@@ -341,6 +341,26 @@ async function waitForRecovery(db) {
 }
 
 async function main() {
+  if (process.env.CI && !/^(false|0)$/i.test(process.env.CI)) {
+    throw new Error('PostgreSQL service-outage probe is prohibited in CI.');
+  }
+
+  if (
+    !process.argv.includes('--confirm-service-shutdown') ||
+    process.env.AXRNET_ALLOW_POSTGRES_SERVICE_SHUTDOWN !== '1'
+  ) {
+    throw new Error(
+      'DESTRUCTIVE TEST BLOCKED. This probe stops the Windows ' +
+      'PostgreSQL service. To authorize a deliberate local test, ' +
+      'set AXRNET_ALLOW_POSTGRES_SERVICE_SHUTDOWN=1 and pass ' +
+      '--confirm-service-shutdown. Never use production or shared services.',
+    );
+  }
+
+  console.warn(
+    'WARNING: The PostgreSQL Windows service will be stopped and restarted.',
+  );
+
   const connectionString = readPostgresUrl();
 
   validatePostgresUrl(connectionString);

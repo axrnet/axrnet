@@ -1,0 +1,68 @@
+{
+  "name": "@axrnet/cli",
+  "version": "0.9.7",
+  "description": "AXRNET project scaffolding and code-generation CLI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "axrnet": "./bin/axrnet.mjs"
+  },
+  "files": [
+    "bin",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node --check bin/axrnet.mjs",
+    "test": "node --check bin/axrnet.mjs"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "dependencies": {
+    "@axrnet/app": "workspace:*",
+    "@axrnet/react": "workspace:*",
+    "@axrnet/vite": "workspace:*",
+    "@axrnet/node-adapter": "workspace:*",
+    "@axrnet/ssr": "workspace:*"
+  },
+  "exports": {
+    "./bin/axrnet.mjs": "./bin/axrnet.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "vite": ">=6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axrnet/axrnet.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/axrnet/axrnet#readme",
+  "bugs": {
+    "url": "https://github.com/axrnet/axrnet/issues"
+  },
+  "author": "AXRNET Team",
+  "keywords": [
+    "axrnet",
+    "cli",
+    "command-line",
+    "developer-tools"
+  ]
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111329">
+  <meta name="description" content="AXRNET Studio — a clean, focused workspace for projects and tasks.">
+  <title>AXRNET Studio · Dashboard</title>
+  <link rel="preload" href="/assets/tokens.css?v=0.9.7" as="style">
+  <link rel="stylesheet" href="/assets/tokens.css?v=0.9.7">
+  <link rel="preload" href="/assets/styles.css?v=0.9.7" as="style">
+  <link rel="stylesheet" href="/assets/styles.css?v=0.9.7">
+  <script type="module" src="/assets/app.js?v=0.9.7"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand-row">
+        <a class="brand" href="#dashboard" aria-label="AXRNET Studio home" data-view="dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img"><path d="M20 3 36 12 20 21 4 12 20 3Z"/><path d="m4 18 16 9 16-9"/><path d="m4 24 16 9 16-9"/></svg>
+          </span>
+          <span class="brand-copy"><strong>AXRNET</strong><small>STUDIO</small></span>
+        </a>
+        <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation" title="Close navigation"><span data-icon="close"></span></button>
+      </div>
+
+      <button class="workspace-switcher" id="workspace-switcher" type="button" aria-label="Switch workspace">
+        <span class="workspace-avatar">A</span>
+        <span class="workspace-copy"><strong>Personal workspace</strong><small>Free workspace</small></span>
+        <span class="workspace-chevron" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Workspace">
+        <button class="nav-item is-active" type="button" data-view="dashboard" aria-current="page"><span class="nav-icon" data-icon="dashboard"></span><span>Dashboard</span><kbd>G D</kbd></button>
+        <button class="nav-item" type="button" data-view="projects"><span class="nav-icon" data-icon="projects"></span><span>Projects</span><span class="nav-count">4</span></button>
+        <button class="nav-item" type="button" data-view="tasks"><span class="nav-icon" data-icon="tasks"></span><span>My tasks</span><span class="nav-count" id="open-task-count">6</span></button>
+        <button class="nav-item" type="button" data-view="analytics"><span class="nav-icon" data-icon="analytics"></span><span>Analytics</span></button>
+      </nav>
+
+      <div class="nav-label nav-label--spaced">PREFERENCES</div>
+      <nav class="primary-nav" aria-label="Preferences">
+        <button class="nav-item" type="button" data-view="settings"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></button>
+        <a class="nav-item nav-link" href="https://github.com" target="_blank" rel="noreferrer"><span class="nav-icon" data-icon="help"></span><span>Help center</span><span class="external-mark" aria-hidden="true">↗</span></a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-upgrade">
+        <span class="upgrade-spark" aria-hidden="true">✦</span>
+        <strong>Build something great</strong>
+        <p>Your workspace is ready for its next milestone.</p>
+        <button type="button" class="upgrade-link" data-action="show-upgrade">Explore AXRNET <span aria-hidden="true">→</span></button>
+        <div class="upgrade-glow" aria-hidden="true"></div>
+      </div>
+
+      <button class="profile-switcher" id="profile-switcher" type="button" aria-expanded="false" aria-controls="profile-menu">
+        <span class="avatar avatar--profile">AD</span>
+        <span class="profile-copy"><strong>Alex Morgan</strong><small>Administrator</small></span>
+        <span class="profile-more" aria-hidden="true">•••</span>
+      </button>
+      <div class="floating-menu profile-menu" id="profile-menu" hidden>
+        <button type="button" data-action="open-settings">Account settings</button>
+        <button type="button" data-action="show-upgrade">Workspace plan</button>
+        <div class="menu-divider"></div>
+        <button type="button" data-action="show-signout">Sign out <span class="menu-hint">Demo</span></button>
+      </div>
+    </aside>
+
+    <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+
+    <main class="main-area" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation"><span data-icon="menu"></span></button>
+          <button class="icon-button collapse-button" id="collapse-button" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><span data-icon="menu"></span></button>
+          <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box" for="global-search">
+            <span data-icon="search" aria-hidden="true"></span>
+            <input id="global-search" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Search tasks and projects">
+            <kbd>/</kbd>
+          </label>
+          <button class="icon-button theme-button" id="theme-button" type="button" aria-label="Switch to dark mode" title="Toggle theme"></button>
+          <div class="popover-anchor">
+            <button class="icon-button notification-button" id="notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-popover">
+              <span data-icon="bell" aria-hidden="true"></span><i class="notification-dot"></i>
+            </button>
+            <section class="floating-menu notification-popover" id="notification-popover" aria-label="Notifications" hidden>
+              <div class="popover-heading"><strong>Notifications</strong><span class="soft-pill">2 new</span></div>
+              <div class="notification-item"><span class="notification-icon notification-icon--purple" data-icon="check-circle"></span><span><strong>Milestone completed</strong><small>Design system v1 was marked complete · 12m ago</small></span></div>
+              <div class="notification-item"><span class="notification-icon notification-icon--blue" data-icon="users"></span><span><strong>New team activity</strong><small>Jordan commented on Website redesign · 1h ago</small></span></div>
+              <button class="popover-footer" type="button" data-action="mark-notifications">Mark all as read</button>
+            </section>
+          </div>
+          <button class="avatar avatar--top" id="top-profile-button" type="button" aria-label="Open profile menu" aria-expanded="false">AD</button>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <section class="page-heading" id="page-heading">
+          <div>
+            <div class="eyebrow"><span class="status-pulse"></span><span id="current-date">YOUR WORKSPACE · TODAY</span></div>
+            <h1 id="page-title">Welcome back, Alex <span class="wave" aria-hidden="true">✦</span></h1>
+            <p id="page-description">Here’s what’s happening with your projects today.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button--secondary" type="button" data-action="export-report"><span data-icon="download"></span> Export report</button>
+            <button class="button button--primary" type="button" data-action="new-task"><span data-icon="plus"></span> New task</button>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-panel" aria-busy="true">
+          <div class="loading-state"><span class="loader"></span><span>Loading your workspace…</span></div>
+        </section>
+
+        <footer class="page-footer">
+          <span>© 2026 AXRNET Studio <span class="footer-dot">·</span> Built for focused work</span>
+          <span class="footer-status"><i></i> All systems operational</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="task-modal" aria-labelledby="task-modal-title">
+    <form id="task-form" method="dialog">
+      <div class="modal-header">
+        <div><span class="modal-eyebrow">WORKSPACE</span><h2 id="task-modal-title">Create a new task</h2><p>Give your next idea a clear next step.</p></div>
+        <button class="icon-button modal-close" type="button" data-action="close-modal" aria-label="Close dialog"><span data-icon="close"></span></button>
+      </div>
+      <label class="field-label" for="task-title">Task name <span>*</span></label>
+      <input class="text-field" id="task-title" name="title" maxlength="120" placeholder="e.g. Prepare product launch" required>
+      <div class="form-grid">
+        <div><label class="field-label" for="task-project">Project</label><select class="text-field" id="task-project" name="project"><option>Website redesign</option><option>Mobile application</option><option>Design system</option><option>Marketing website</option></select></div>
+        <div><label class="field-label" for="task-priority">Priority</label><select class="text-field" id="task-priority" name="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
+      </div>
+      <div class="modal-actions"><button class="button button--secondary" type="button" data-action="close-modal">Cancel</button><button class="button button--primary" id="create-task-button" type="submit"><span data-icon="plus"></span> Create task</button></div>
+      <p class="form-note">Demo workspace · changes are stored in memory until the server restarts.</p>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

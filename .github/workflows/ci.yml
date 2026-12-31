@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    name: Unit and package checks · Node ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install workspace
+        run: corepack pnpm install --frozen-lockfile
+      - name: Unit, build and npm package dry-run
+        run: corepack pnpm release:check
+
+  live-services:
+    name: Live database, Redis and SMTP integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install workspace
+        run: corepack pnpm install --frozen-lockfile
+      - name: Start local integration services
+        run: docker compose -f compose.integration.yaml up -d --wait
+      - name: Build workspace packages
+        run: corepack pnpm build
+      - name: Run live-service tests
+        env:
+          AXRNET_TEST_POSTGRES_URL: postgres://axrnet_user:axrnet-local-only@127.0.0.1:5432/axrnet_test
+          AXRNET_TEST_MYSQL_URL: mysql://axrnet_user:axrnet-local-only@127.0.0.1:3306/axrnet_test
+          AXRNET_TEST_REDIS_URL: redis://127.0.0.1:6379
+          AXRNET_TEST_SMTP_URL: smtp://127.0.0.1:1025
+        run: corepack pnpm test:integration
+      - name: Stop integration services
+        if: always()
+        run: docker compose -f compose.integration.yaml down -v
+
+  browser:
+    name: Chromium browser E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install workspace
+        run: corepack pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: corepack pnpm exec playwright install --with-deps chromium
+      - name: Build workspace packages
+        run: corepack pnpm build
+      - name: Run browser E2E
+        run: corepack pnpm test:e2e

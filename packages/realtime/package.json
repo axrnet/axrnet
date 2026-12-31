@@ -1,0 +1,62 @@
+{
+  "name": "@axrnet/realtime",
+  "version": "0.9.7",
+  "description": "Realtime module for AXRNET",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./gateway": {
+      "types": "./gateway.d.ts",
+      "import": "./gateway.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "gateway.mjs",
+    "gateway.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "redis": ">=4.6.0"
+  },
+  "peerDependenciesMeta": {
+    "redis": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axrnet/axrnet.git",
+    "directory": "packages/realtime"
+  },
+  "homepage": "https://github.com/axrnet/axrnet#readme",
+  "bugs": {
+    "url": "https://github.com/axrnet/axrnet/issues"
+  },
+  "author": "AXRNET Team",
+  "keywords": [
+    "axrnet",
+    "websocket",
+    "realtime",
+    "redis",
+    "pubsub"
+  ]
+}

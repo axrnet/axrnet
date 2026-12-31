@@ -1,0 +1,44 @@
+{
+  "name": "create-axrnet",
+  "version": "0.9.7",
+  "description": "Create a Full-Stack website with AXRNET",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-axrnet": "./bin/create-axrnet.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@axrnet/cli": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build": "node --check bin/create-axrnet.mjs",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axrnet/axrnet.git",
+    "directory": "packages/create-axrnet"
+  },
+  "homepage": "https://github.com/axrnet/axrnet#readme",
+  "bugs": {
+    "url": "https://github.com/axrnet/axrnet/issues"
+  },
+  "author": "AXRNET Team",
+  "keywords": [
+    "axrnet",
+    "project-generator",
+    "starter",
+    "scaffolding"
+  ]
+}

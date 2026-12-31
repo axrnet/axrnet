@@ -1,0 +1,56 @@
+{
+  "name": "@axrnet/svelte",
+  "version": "0.9.7",
+  "description": "Optional Svelte 5 SSR and hydration adapter for AXRNET",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "svelte": ">=5.0.0",
+    "@axrnet/app": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build": "node --check index.mjs",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axrnet/axrnet.git",
+    "directory": "packages/svelte"
+  },
+  "homepage": "https://github.com/axrnet/axrnet#readme",
+  "bugs": {
+    "url": "https://github.com/axrnet/axrnet/issues"
+  },
+  "author": "AXRNET Team",
+  "keywords": [
+    "axrnet",
+    "svelte",
+    "ssr",
+    "hydration"
+  ]
+}

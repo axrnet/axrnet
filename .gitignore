@@ -1,0 +1,77 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Generated package and app outputs
+dist/
+.axrnet/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+!.env.integration.example
+
+# Local package registries and credentials
+.npmrc
+verdaccio.yaml
+verdaccio.yml
+htpasswd
+.htpasswd
+
+# Local-only reports, artifacts and test output
+reports/
+artifacts/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Historical patches and maintenance backups
+patches/
+*.backup*
+*.bak
+*.old
+*.orig
+*.tmp
+*.temp
+
+# Package archives and local release output
+*.tgz
+*.zip
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+
+
+# Local maintenance patch files
+*.patch
+# Private keys and certificate containers
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+# SSH private keys
+**/id_rsa
+**/id_ed25519
+**/id_ecdsa
+**/id_dsa
+
+# Local maintenance and internal audit files
+/axrnet-auth-security-hardening-batch*/
+/axrnet-db-hardening-batch*/
+/axrnet-postgres-fix-bundle/
+/axrnet-realtime-hardening-batch*/
+/axrnet-*-outage-test*.ps1
+/docs/audits/
+/PATCH-NOTES.md
+/STAGE1-2-FIXES.md
+/{
+/{})

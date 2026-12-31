@@ -1,0 +1,62 @@
+{
+  "name": "@axrnet/ssr",
+  "version": "0.9.7",
+  "description": "SSR integration module for AXRNET",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./cache": {
+      "types": "./cache.d.ts",
+      "import": "./cache.mjs"
+    },
+    "./prerender": {
+      "types": "./prerender.d.ts",
+      "import": "./prerender.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "cache.mjs",
+    "cache.d.ts",
+    "prerender.mjs",
+    "prerender.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "dependencies": {
+    "@axrnet/app": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axrnet/axrnet.git",
+    "directory": "packages/ssr"
+  },
+  "homepage": "https://github.com/axrnet/axrnet#readme",
+  "bugs": {
+    "url": "https://github.com/axrnet/axrnet/issues"
+  },
+  "author": "AXRNET Team",
+  "keywords": [
+    "axrnet",
+    "ssr",
+    "server-side-rendering",
+    "rendering"
+  ]
+}

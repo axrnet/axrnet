@@ -1,0 +1,49 @@
+{
+  "name": "@axrnet/node-adapter",
+  "version": "0.9.7",
+  "description": "Node.js HTTP adapter for AXRNET applications",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "peerDependencies": {
+    "@axrnet/core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node --check index.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axrnet/axrnet.git",
+    "directory": "packages/node-adapter"
+  },
+  "homepage": "https://github.com/axrnet/axrnet#readme",
+  "bugs": {
+    "url": "https://github.com/axrnet/axrnet/issues"
+  },
+  "author": "AXRNET Team",
+  "keywords": [
+    "axrnet",
+    "nodejs",
+    "http-server",
+    "adapter"
+  ]
+}

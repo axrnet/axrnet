@@ -1,0 +1,18 @@
+name: Public npm publishing (disabled)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled:
+    name: Publishing is on hold
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain release hold
+        run: |
+          echo "::notice::Public npm publishing is intentionally disabled in this source snapshot."
+          echo "Complete repository metadata, security review, provenance setup and maintainer sign-off before adding a publishing job."
+          echo "This workflow does not authenticate to npm and does not publish packages."

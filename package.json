@@ -1,0 +1,50 @@
+{
+  "name": "axrnet-monorepo",
+  "version": "0.9.7",
+  "private": true,
+  "description": "AXRNET 0.9.7 compatibility release: full-stack TypeScript web framework",
+  "license": "MIT",
+  "packageManager": "pnpm@12.27.0",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build": "node scripts/verify-project.mjs && pnpm -r --if-present run build",
+    "test": "pnpm build && pnpm check:ui && node --test tests/*.test.mjs && node --test tests/integration/database-mariadb.test.mjs tests/integration/database-postgres.test.mjs tests/integration/database-postgres-resilience.test.mjs tests/integration/database-mariadb-resilience.test.mjs tests/integration/database-account-token-concurrency.test.mjs && node --test tests/integration/vite-react-runtime.test.mjs",
+    "dev:example": "pnpm build && node examples/hello-world/server.mjs",
+    "clean": "node scripts/clean.mjs",
+    "dev:admin": "pnpm build && node examples/admin-dashboard/server.mjs",
+    "start:admin": "node examples/admin-dashboard/server.mjs",
+    "check:ui": "node --check examples/admin-dashboard/assets/app.js && node --check examples/admin-dashboard/assets/safe-values.mjs && node --check examples/admin-dashboard/server.mjs && node --check examples/app-router/server.mjs && node --check packages/cli/bin/axrnet.mjs && node --check packages/create-axrnet/bin/create-axrnet.mjs && node --check packages/vite/index.mjs && node --check packages/images/index.mjs && node --check packages/realtime/gateway.mjs && node --check packages/vue/index.mjs && node --check packages/svelte/index.mjs && node --check scripts/run-e2e.mjs && node --check examples/vite-react/server.mjs && node --check tests/integration/vite-react-runtime.test.mjs && node --check tests/e2e/playwright.config.mjs && node --check tests/e2e/app-router.spec.mjs && node --check tests/client-entry-compat.test.mjs && node --check tests/e2e/production-runtime.spec.mjs && node --check tests/production-build-compat.test.mjs",
+    "typecheck": "pnpm build",
+    "cli": "node packages/cli/bin/axrnet.mjs",
+    "dev:advanced": "pnpm build && node examples/advanced-api/server.mjs",
+    "dev:app": "pnpm build && node examples/app-router/server.mjs",
+    "test:integration": "pnpm build && node --test tests/integration/*.test.mjs",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "release:check": "pnpm test && node scripts/verify-release.mjs && node scripts/verify-npm-pack.mjs",
+    "integration:up": "docker compose -f compose.integration.yaml up -d --wait",
+    "integration:down": "docker compose -f compose.integration.yaml down -v",
+    "dev:vite-react": "pnpm build && node examples/vite-react/server.mjs",
+    "test:database": "pnpm build && node --test tests/integration/database-mariadb.test.mjs tests/integration/database-postgres.test.mjs tests/integration/database-postgres-resilience.test.mjs tests/integration/database-mariadb-resilience.test.mjs tests/integration/database-account-token-concurrency.test.mjs",
+    "install:deps": "node scripts/axrnet-install-deps.mjs"
+  },
+  "devDependencies": {
+    "@axrnet/app": "workspace:*",
+    "@axrnet/node-adapter": "workspace:*",
+    "@axrnet/react": "workspace:*",
+    "@axrnet/ssr": "workspace:*",
+    "@axrnet/vite": "workspace:*",
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "@playwright/test": "^1.66.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "mysql2": "^3.26.6",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.23.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "redis": "^6.4.0",
+    "typescript": "7.0.2",
+    "vite": "^6.0.0"
+  }
+}

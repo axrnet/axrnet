@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import { createMysqlTestPoolConfig } from './mysql-test-config.mjs';
 
 const envFile = new URL('../../.env.integration', import.meta.url);
 if (existsSync(envFile) && typeof process.loadEnvFile === 'function') {
@@ -118,24 +119,13 @@ test('PostgreSQL serializes concurrent account-token issuance and TOTP replay co
   }
 });
 
-test('MariaDB serializes concurrent account-token issuance and TOTP replay consumption', {
-  skip: !mysqlUrl && 'Set AXRNET_TEST_MYSQL_URL to run MariaDB token concurrency tests',
+test('MySQL/MariaDB serializes concurrent account-token issuance and TOTP replay consumption', {
+  skip: !mysqlUrl && 'Set AXRNET_TEST_MYSQL_URL to run MySQL/MariaDB token concurrency tests',
 }, async () => {
   const mysql = await import('mysql2/promise');
   const { Database } = await import('../../packages/database/dist/index.js');
   const { Mysql2Adapter } = await import('../../packages/database-mysql/dist/index.js');
-  const url = new URL(mysqlUrl);
-  const pool = mysql.createPool({
-    host: url.hostname || '127.0.0.1',
-    port: Number(url.port || 3306),
-    user: decodeURIComponent(url.username),
-    password: decodeURIComponent(url.password),
-    database: decodeURIComponent(url.pathname.replace(/^\/+/, '')),
-    connectionLimit: 8,
-    waitForConnections: true,
-    queueLimit: 64,
-    connectTimeout: 10_000,
-  });
+  const pool = mysql.createPool(createMysqlTestPoolConfig(mysqlUrl, 8, { queueLimit: 64 }));
   const database = new Database(new Mysql2Adapter(pool));
   const table = `axrnet_token_race_${randomUUID().replaceAll('-', '').slice(0, 16)}`;
 

@@ -8,6 +8,7 @@ import {
   MigrationRunner,
   query,
 } from '../../packages/database/dist/index.js';
+import { createMysqlTestPoolConfig } from './mysql-test-config.mjs';
 
 export function loadIntegrationEnv() {
   const envFile = resolve(process.cwd(), '.env.integration');
@@ -34,32 +35,6 @@ function stableLockId(value) {
     hash = Math.imul(hash ^ value.charCodeAt(index), 16777619);
   }
   return hash | 0;
-}
-
-function mysqlPoolConfig(connectionString, maxConnections) {
-  const url = new URL(connectionString);
-  if (url.protocol !== 'mysql:') {
-    throw new Error('AXRNET_TEST_MYSQL_URL must use the mysql:// scheme.');
-  }
-
-  const database = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
-  if (!database) {
-    throw new Error('AXRNET_TEST_MYSQL_URL must include a database name.');
-  }
-
-  return {
-    host: url.hostname || '127.0.0.1',
-    port: Number(url.port || 3306),
-    user: decodeURIComponent(url.username),
-    password: decodeURIComponent(url.password),
-    database,
-    connectionLimit: maxConnections,
-    maxIdle: maxConnections,
-    waitForConnections: true,
-    queueLimit: 100,
-    charset: 'utf8mb4',
-    connectTimeout: 10000,
-  };
 }
 
 async function tableExists(db, dialectName, tableName) {
@@ -234,7 +209,7 @@ async function runOrmChecks({ db, suffix, dialectName, createTable, quote }) {
     const post2 = await posts.create({ user_id: alice.id, title: 'Second post' });
     await profiles.create({ user_id: alice.id, bio: 'AXRNET integration profile' });
     const tag1 = await tags.create({ name: 'TypeScript' });
-    const tag2 = await tags.create({ name: dialectName === 'mysql' ? 'MariaDB' : 'PostgreSQL' });
+    const tag2 = await tags.create({ name: dialectName === 'mysql' ? 'MySQL/MariaDB' : 'PostgreSQL' });
 
     await db.query(
       `INSERT INTO ${quote(pivotTable)} (post_id, tag_id) VALUES ($1, $2)`,
@@ -643,7 +618,7 @@ export async function runDatabaseIntegration({
     if (dialectName === 'mysql') {
       const mysql = await import('mysql2/promise');
       const { Mysql2Adapter } = await import('../../packages/database-mysql/dist/index.js');
-      pool = mysql.createPool(mysqlPoolConfig(connectionString, maxConnections));
+      pool = mysql.createPool(createMysqlTestPoolConfig(connectionString, maxConnections));
       db = new Database(new Mysql2Adapter(pool));
     } else {
       const pg = await import('pg');
@@ -660,6 +635,7 @@ export async function runDatabaseIntegration({
 
 const identitySql = dialectName === 'mysql'
   ? `SELECT VERSION() AS version,
+            @@version_comment AS version_comment,
             DATABASE() AS database_name,
             CURRENT_USER() AS connected_user`
   : `SELECT version() AS version,
@@ -681,8 +657,8 @@ if (dialectName === 'mysql') {
 }
 
 assert.match(
-  String(server?.version),
-  dialectName === 'mysql' ? /MariaDB/i : /PostgreSQL/i,
+  (String(server?.version ?? '') + ' ' + String(server?.version_comment ?? '')),
+  dialectName === 'mysql' ? /(?:MariaDB|MySQL)/i : /PostgreSQL/i,
 );
 
     t.diagnostic(`Connected to ${server.version}`);

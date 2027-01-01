@@ -917,17 +917,21 @@ async function runStart() {
   // losing an early Windows shutdown message while the server module is starting.
   let productionEntryReady = false;
   let pendingShutdownSignal;
+  const hasShutdownIpc = process.connected && typeof process.send === 'function';
   const forwardShutdownMessage = (message) => {
     if (!message || typeof message !== 'object' || message.type !== 'axrnet:shutdown') return;
     const signal = message.signal === 'SIGTERM' ? 'SIGTERM' : 'SIGINT';
     process.off('message', forwardShutdownMessage);
-    if (process.connected && typeof process.send === 'function') {
-      process.send({ type: 'axrnet:shutdown:accepted', signal }, () => {});
+    if (hasShutdownIpc) {
+      process.send({ type: 'axrnet:shutdown:accepted', signal }, (error) => {
+        if (error) console.error('AXRNET shutdown acknowledgement failed:', error);
+        if (process.connected) process.disconnect();
+      });
     }
     if (productionEntryReady) process.emit(signal);
     else pendingShutdownSignal = signal;
   };
-  process.on('message', forwardShutdownMessage);
+  if (hasShutdownIpc) process.on('message', forwardShutdownMessage);
 
   await import(pathToFileURL(entry).href);
   productionEntryReady = true;

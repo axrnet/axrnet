@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import { createMysqlTestPoolConfig } from './mysql-test-config.mjs';
 
 const integrationEnvFile = new URL('../../.env.integration', import.meta.url);
 if (existsSync(integrationEnvFile) && typeof process.loadEnvFile === 'function') {
@@ -65,7 +66,7 @@ test('live MySQL sessions, one-time account tokens and SQL queue', { skip: !mysq
   const mysql = await import('mysql2/promise');
   const { Database } = await import('../../packages/database/dist/index.js');
   const { Mysql2Adapter } = await import('../../packages/database-mysql/dist/index.js');
-  const pool = mysql.createPool(mysqlUrl);
+  const pool = mysql.createPool(createMysqlTestPoolConfig(mysqlUrl, 4));
   const database = new Database(new Mysql2Adapter(pool));
   try {
     const result = await database.query('SELECT 1 AS value');
@@ -110,7 +111,7 @@ test('live SMTP transport can deliver to a local Mailpit/MailHog endpoint', { sk
   const transporter = nodemailer.createTransport(smtpUrl);
   const mailer = new Mailer(new NodemailerTransport(transporter));
   const result = await mailer.send({
-    from: { name: 'AXRNET integration', email: 'axrnet@localhost' },
+    from: { name: 'AXRNET integration', email: 'axrnet@example.test' },
     to: { email: 'tester@example.test' },
     subject: `AXRNET integration ${randomUUID()}`,
     text: 'SMTP delivery test from AXRNET integration suite.',

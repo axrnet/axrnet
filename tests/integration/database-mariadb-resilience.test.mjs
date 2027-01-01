@@ -5,7 +5,7 @@ loadResilienceEnv();
 const connectionString = process.env.AXRNET_TEST_MYSQL_URL;
 
 test(
-  'MariaDB resilience: deadlock detection/retry, pool lifecycle and broken-connection replacement',
+  'MySQL/MariaDB resilience: deadlock detection/retry, pool lifecycle and broken-connection replacement',
   { skip: !connectionString, timeout: 60000 },
   async (t) => {
     await runDatabaseResilience({

@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { Database, PostgresAdapter } from '../../packages/database/dist/index.js';
+import { createMysqlTestPoolConfig } from './mysql-test-config.mjs';
 
 export function loadResilienceEnv() {
   const envFile = resolve(process.cwd(), '.env.integration');
@@ -41,36 +42,12 @@ async function withTimeout(promise, milliseconds, label) {
   }
 }
 
-function createMysqlPoolConfig(connectionString, maxConnections) {
-  const url = new URL(connectionString);
-  if (url.protocol !== 'mysql:') {
-    throw new Error('AXRNET_TEST_MYSQL_URL must use mysql://.');
-  }
-
-  const database = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
-  if (!database) throw new Error('MySQL URL must include a database name.');
-
-  return {
-    host: url.hostname || '127.0.0.1',
-    port: Number(url.port || 3306),
-    user: decodeURIComponent(url.username),
-    password: decodeURIComponent(url.password),
-    database,
-    connectionLimit: maxConnections,
-    maxIdle: maxConnections,
-    waitForConnections: true,
-    queueLimit: 100,
-    charset: 'utf8mb4',
-    connectTimeout: 10000,
-  };
-}
-
 async function createProvider({ dialectName, connectionString, maxConnections }) {
   if (dialectName === 'mysql') {
     const mysql = await import('mysql2/promise');
     const { Mysql2Adapter } = await import('../../packages/database-mysql/dist/index.js');
     const pool = mysql.createPool(
-      createMysqlPoolConfig(connectionString, maxConnections),
+      createMysqlTestPoolConfig(connectionString, maxConnections),
     );
     return { pool, db: new Database(new Mysql2Adapter(pool)) };
   }
@@ -89,7 +66,7 @@ async function createRecoveryProvider({ dialectName, connectionString }) {
   if (dialectName === 'mysql') {
     const mysql = await import('mysql2/promise');
     const { Mysql2Adapter } = await import('../../packages/database-mysql/dist/index.js');
-    const pool = mysql.createPool(createMysqlPoolConfig(connectionString, 1));
+    const pool = mysql.createPool(createMysqlTestPoolConfig(connectionString, 1));
     return { pool, db: new Database(new Mysql2Adapter(pool)) };
   }
 
@@ -105,14 +82,14 @@ async function createRecoveryProvider({ dialectName, connectionString }) {
 
 async function verifyIdentity(db, dialectName) {
   const sql = dialectName === 'mysql'
-    ? `SELECT VERSION() AS version, DATABASE() AS database_name, CURRENT_USER() AS connected_user`
+    ? `SELECT VERSION() AS version, @@version_comment AS version_comment, DATABASE() AS database_name, CURRENT_USER() AS connected_user`
     : `SELECT version() AS version, current_database() AS database_name, current_user AS connected_user`;
 
   const result = await db.query(sql);
   const server = result.rows[0];
 
   assert.equal(server?.database_name, 'axrnet_test');
-  assert.match(String(server?.version), dialectName === 'mysql' ? /MariaDB/i : /PostgreSQL/i);
+  assert.match((String(server?.version ?? '') + ' ' + String(server?.version_comment ?? '')), dialectName === 'mysql' ? /(?:MariaDB|MySQL)/i : /PostgreSQL/i);
 
   if (dialectName === 'mysql') {
     assert.match(String(server?.connected_user), /^axrnet_user@/i);

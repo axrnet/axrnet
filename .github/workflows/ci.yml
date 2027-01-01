@@ -38,12 +38,18 @@ jobs:
         run: corepack pnpm install --frozen-lockfile
       - name: Start local integration services
         run: docker compose -f compose.integration.yaml up -d --wait
+      - name: Export MySQL authentication public key
+        run: |
+          docker compose -f compose.integration.yaml exec -T mysql sh -ec 'test -s /var/lib/mysql/public_key.pem && cat /var/lib/mysql/public_key.pem' > "$RUNNER_TEMP/axrnet-mysql-public-key.pem"
+          test -s "$RUNNER_TEMP/axrnet-mysql-public-key.pem"
+          grep -q -- '-----BEGIN PUBLIC KEY-----' "$RUNNER_TEMP/axrnet-mysql-public-key.pem"
       - name: Build workspace packages
         run: corepack pnpm build
       - name: Run live-service tests
         env:
           AXRNET_TEST_POSTGRES_URL: postgres://axrnet_user:axrnet-local-only@127.0.0.1:5432/axrnet_test
           AXRNET_TEST_MYSQL_URL: mysql://axrnet_user:axrnet-local-only@127.0.0.1:3306/axrnet_test
+          AXRNET_TEST_MYSQL_SERVER_PUBLIC_KEY_FILE: ${{ runner.temp }}/axrnet-mysql-public-key.pem
           AXRNET_TEST_REDIS_URL: redis://127.0.0.1:6379
           AXRNET_TEST_SMTP_URL: smtp://127.0.0.1:1025
         run: corepack pnpm test:integration

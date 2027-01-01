@@ -128,10 +128,13 @@ test.describe('AXRNET generated-project Production runtime', () => {
     runCli(['build'], fixtureDirectory, env);
 
     baseUrl = `http://127.0.0.1:${productionPort}`;
+    const stdio = process.platform === 'win32'
+      ? ['ignore', 'pipe', 'pipe', 'ipc']
+      : ['ignore', 'pipe', 'pipe'];
     productionProcess = spawn(process.execPath, [cliPath, 'start'], {
       cwd: fixtureDirectory,
       env,
-      stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
+      stdio,
       windowsHide: true,
     });
     productionProcess.stdout.setEncoding('utf8');
